@@ -1,0 +1,758 @@
+[
+  {
+    "class_name": "apple_scab",
+    "common_name": "Apple Scab",
+    "cause": "Venturia inaequalis (fungus)",
+    "symptoms": "Olive-green to brown velvety spots on leaves, fruit, and young shoots. Infected leaves may yellow and drop prematurely. Fruit develops corky, scab-like lesions that can crack.",
+    "organic_treatment": [
+      "Apply sulfur-based fungicide (lime-sulfur) every 7–10 days during wet weather.",
+      "Neem oil spray at bud break and petal fall stages.",
+      "Copper-based fungicide (copper hydroxide) as a protectant before infection periods.",
+      "Remove and destroy fallen leaves and infected fruit to reduce inoculum."
+    ],
+    "chemical_treatment": [
+      "Myclobutanil (Rally) — systemic fungicide, apply at green-tip through petal fall.",
+      "Captan — protectant fungicide, effective pre-infection.",
+      "Trifloxystrobin (Flint) — strobilurin, good systemic activity.",
+      "Difenoconazole — post-infection activity, apply within 72 hours of infection."
+    ],
+    "prevention": [
+      "Plant scab-resistant apple varieties (e.g., Liberty, Enterprise, GoldRush).",
+      "Prune trees to improve air circulation and reduce leaf wetness periods.",
+      "Rake and compost or bury fallen leaves in autumn.",
+      "Monitor weather-based infection risk models (Mills Table) and time sprays accordingly."
+    ]
+  },
+  {
+    "class_name": "apple_black_rot",
+    "common_name": "Apple Black Rot",
+    "cause": "Botryosphaeria obtusa (fungus)",
+    "symptoms": "Circular 'frog-eye' leaf spots with purple margins and tan/brown centres. Fruit rot starts at the calyx end, progressing to a firm black mummified fruit. Cankers on bark with pycnidia (black dots).",
+    "organic_treatment": [
+      "Copper fungicide sprays early in the season.",
+      "Remove mummified fruits and cankers from the orchard.",
+      "Prune out dead wood where the fungus overwinters."
+    ],
+    "chemical_treatment": [
+      "Captan — broad-spectrum protectant, apply from pink through harvest.",
+      "Mancozeb — protective fungicide for early-season applications.",
+      "Thiophanate-methyl — systemic activity against black rot."
+    ],
+    "prevention": [
+      "Maintain tree vigor; stressed trees are more susceptible.",
+      "Avoid wounding bark during pruning and mowing.",
+      "Remove wild or abandoned apple trees near the orchard (reservoir hosts).",
+      "Dispose of prunings away from the orchard."
+    ]
+  },
+  {
+    "class_name": "apple_cedar_rust",
+    "common_name": "Apple Cedar Rust (Cedar-Apple Rust)",
+    "cause": "Gymnosporangium juniperi-virginianae (fungus)",
+    "symptoms": "Bright orange-yellow spots on the upper leaf surface with hair-like orange tubes (aecia) on the leaf underside. Infected fruit may develop orange lesions and deform.",
+    "organic_treatment": [
+      "Sulfur fungicide applied from tight-cluster through cover sprays.",
+      "Neem oil as a protectant spray.",
+      "Remove nearby Eastern red cedar (Juniperus virginiana) trees if feasible."
+    ],
+    "chemical_treatment": [
+      "Myclobutanil — highly effective; apply at pink, full bloom, and petal fall.",
+      "Propiconazole — DMI fungicide, systemic activity.",
+      "Triadimefon — curative activity if applied within 4 days of infection."
+    ],
+    "prevention": [
+      "Plant rust-resistant apple varieties (e.g., Redfree, Williams Pride, Goldrush).",
+      "Remove cedar galls (orange gelatinous spore horns) from nearby junipers in spring.",
+      "Time sprays based on spore release from cedar galls during wet, warm periods."
+    ]
+  },
+  {
+    "class_name": "apple_healthy",
+    "common_name": "Healthy Apple Leaf",
+    "cause": "N/A",
+    "symptoms": "No disease signs present. Leaves are uniformly green without lesions, spots, or discoloration.",
+    "organic_treatment": [],
+    "chemical_treatment": [],
+    "prevention": [
+      "Continue regular scouting and monitoring.",
+      "Maintain balanced nutrition and irrigation.",
+      "Practice IPM protocols to prevent future outbreaks."
+    ]
+  },
+  {
+    "class_name": "blueberry_healthy",
+    "common_name": "Healthy Blueberry Leaf",
+    "cause": "N/A",
+    "symptoms": "No disease signs. Leaves are green and undamaged.",
+    "organic_treatment": [],
+    "chemical_treatment": [],
+    "prevention": [
+      "Monitor for early signs of mummy berry, Botrytis, or canker diseases.",
+      "Maintain soil pH 4.5–5.5 for optimal plant health."
+    ]
+  },
+  {
+    "class_name": "cherry_powdery_mildew",
+    "common_name": "Cherry Powdery Mildew",
+    "cause": "Podosphaera clandestina (fungus)",
+    "symptoms": "White powdery coating on young leaves, shoots, and fruit. Affected leaves may curl, distort, or prematurely drop. Infected fruit can be russeted or stunted.",
+    "organic_treatment": [
+      "Sulfur-based fungicides applied every 7–14 days during susceptible growth stages.",
+      "Potassium bicarbonate (Kaligreen) — contact fungicide with curative activity.",
+      "Neem oil or jojoba oil spray.",
+      "Overhead irrigation to wash off spores (use cautiously to avoid other fungal diseases)."
+    ],
+    "chemical_treatment": [
+      "Myclobutanil — highly effective DMI fungicide.",
+      "Trifloxystrobin (Flint) — strobilurin with preventive and curative activity.",
+      "Quinoxyfen — specific powdery mildew fungicide."
+    ],
+    "prevention": [
+      "Plant resistant or less susceptible cherry varieties.",
+      "Prune to improve airflow through the canopy.",
+      "Avoid excessive nitrogen fertilisation that promotes soft, susceptible tissue.",
+      "Begin sprays at bud break when first shoots emerge."
+    ]
+  },
+  {
+    "class_name": "cherry_healthy",
+    "common_name": "Healthy Cherry Leaf",
+    "cause": "N/A",
+    "symptoms": "Leaves are green, firm, and free of spots or coating.",
+    "organic_treatment": [],
+    "chemical_treatment": [],
+    "prevention": [
+      "Scout regularly for powdery mildew, brown rot, and leaf spot.",
+      "Maintain balanced fertility and soil moisture."
+    ]
+  },
+  {
+    "class_name": "corn_gray_leaf_spot",
+    "common_name": "Corn Gray Leaf Spot (Cercospora Leaf Spot)",
+    "cause": "Cercospora zeae-maydis (fungus)",
+    "symptoms": "Rectangular, tan-to-gray lesions with distinct parallel edges following leaf veins. Lesions may coalesce under severe infection, causing large areas of blighted leaf tissue. Heavy infection reduces photosynthesis and grain fill.",
+    "organic_treatment": [
+      "Copper-based fungicides at early tassel stage as a preventative measure.",
+      "Crop rotation away from corn for at least one season.",
+      "Tillage to bury residue and reduce inoculum."
+    ],
+    "chemical_treatment": [
+      "Azoxystrobin (Quadris) — strobilurin applied at VT (tasseling) to R1 (silking).",
+      "Propiconazole (Tilt) — DMI fungicide, effective against gray leaf spot.",
+      "Trifloxystrobin + Propiconazole (Stratego) — combined mode of action."
+    ],
+    "prevention": [
+      "Plant resistant hybrids (check seed company disease ratings).",
+      "Use conservation tillage only where inoculum levels are known to be low.",
+      "Rotate with non-host crops (soybean, wheat) to reduce residue inoculum.",
+      "Scout fields at VT and apply fungicides if disease is progressing up the canopy."
+    ]
+  },
+  {
+    "class_name": "corn_common_rust",
+    "common_name": "Corn Common Rust",
+    "cause": "Puccinia sorghi (fungus)",
+    "symptoms": "Brick-red to cinnamon-brown oval pustules scattered across both leaf surfaces. Pustules rupture and release powdery rust-coloured spores. Late in season, dark black telia replace red uredinia.",
+    "organic_treatment": [
+      "Sulfur-based fungicide if economically feasible for sweet corn.",
+      "Copper hydroxide as a preventive spray."
+    ],
+    "chemical_treatment": [
+      "Azoxystrobin (Quadris) — apply at early disease detection before tasseling.",
+      "Mancozeb — broad-spectrum protectant, effective pre-infection.",
+      "Propiconazole — curative activity within 24–48 hours of infection."
+    ],
+    "prevention": [
+      "Plant resistant field corn hybrids (rust resistance is widely available).",
+      "Early planting to allow canopy closure before peak spore periods.",
+      "Monitor weather: rust favours cool, moist conditions with dew periods."
+    ]
+  },
+  {
+    "class_name": "corn_northern_leaf_blight",
+    "common_name": "Corn Northern Leaf Blight (NLB)",
+    "cause": "Exserohilum turcicum (fungus)",
+    "symptoms": "Long (5–15 cm), cigar-shaped, greenish-grey lesions that start on lower leaves and move up the plant. Lesions have wavy margins without distinct borders. Severely infected plants may have completely blighted leaves by silking.",
+    "organic_treatment": [
+      "Crop rotation to break the disease cycle.",
+      "Deep tillage to bury infected residue (where appropriate).",
+      "Copper fungicides as preventive sprays in high-risk situations."
+    ],
+    "chemical_treatment": [
+      "Azoxystrobin + Propiconazole (Quilt Xcel) — applied at VT–R1.",
+      "Pyraclostrobin (Headline) — strobilurin, preventive activity.",
+      "Tebuconazole (Folicur) — DMI fungicide for curative action."
+    ],
+    "prevention": [
+      "Use NLB-resistant hybrids (Ht gene resistance available).",
+      "Rotate with non-corn crops for at least 1 year.",
+      "Apply fungicides when disease is first observed on the ear leaf or above, especially in susceptible hybrids."
+    ]
+  },
+  {
+    "class_name": "corn_healthy",
+    "common_name": "Healthy Corn Leaf",
+    "cause": "N/A",
+    "symptoms": "Green, vigorous leaves with no lesions, spots, or rust pustules.",
+    "organic_treatment": [],
+    "chemical_treatment": [],
+    "prevention": [
+      "Scout regularly from V6 onward.",
+      "Maintain adequate nitrogen and soil potassium to support natural resistance."
+    ]
+  },
+  {
+    "class_name": "grape_black_rot",
+    "common_name": "Grape Black Rot",
+    "cause": "Guignardia bidwellii (fungus)",
+    "symptoms": "Small reddish-brown circular spots with dark borders on leaves, turning tan with black pycnidia. Infected berries shrivel into hard, black mummified raisins (mummies) that remain on the cluster.",
+    "organic_treatment": [
+      "Sulfur-based sprays from early shoot growth through bunch closure.",
+      "Copper fungicides (Bordeaux mixture) as early-season protectants.",
+      "Remove and destroy mummified berries and infected canes during winter pruning."
+    ],
+    "chemical_treatment": [
+      "Myclobutanil (Rally) — apply from 2–3 inches of shoot growth through veraison.",
+      "Mancozeb — protectant, apply pre-rain during critical infection periods.",
+      "Trifloxystrobin (Flint) — tank-mix with DMI for resistance management."
+    ],
+    "prevention": [
+      "Ensure good canopy airflow by shoot thinning and leaf removal in the fruit zone.",
+      "Train vines to minimise contact of clusters with leaves.",
+      "Remove all mummies from the vineyard before bud break.",
+      "Avoid overhead irrigation; use drip systems where possible."
+    ]
+  },
+  {
+    "class_name": "grape_black_measles",
+    "common_name": "Grape Black Measles (Esca)",
+    "cause": "Complex of wood-rotting fungi: Phaeoacremonium minimum, Phaeomoniella chlamydospora, Fomitiporia mediterranea",
+    "symptoms": "Interveinal chlorosis and necrosis on leaves creating a 'tiger-stripe' pattern. Fruit shows dark purple-black spots ('measles'). Internal wood shows dark brown streaking. Vines may show apoplexy (sudden collapse in summer heat).",
+    "organic_treatment": [
+      "No curative treatment available once wood is infected.",
+      "Prune out and destroy affected wood well below the visible discolouration.",
+      "Paint pruning wounds immediately with wound sealant or fungicide paste (thiophanate-methyl paint)."
+    ],
+    "chemical_treatment": [
+      "Sodium arsenite (banned in most countries — do not use).",
+      "Trunk injection of phosphonate compounds (experimental, not widely approved).",
+      "Trichoderma-based biocontrol agents applied to pruning wounds."
+    ],
+    "prevention": [
+      "Make pruning cuts during dry weather; avoid cuts in wet, humid conditions.",
+      "Protect all pruning wounds with fungicide-containing wound sealants immediately after cutting.",
+      "Use certified disease-free planting material.",
+      "Delay pruning until late in the dormant season when conditions are driest."
+    ]
+  },
+  {
+    "class_name": "grape_leaf_blight",
+    "common_name": "Grape Leaf Blight (Isariopsis Leaf Spot)",
+    "cause": "Pseudocercospora vitis (syn. Isariopsis clavispora) (fungus)",
+    "symptoms": "Irregular dark brown to black angular spots on leaves, often bounded by veins. Affected tissue may dry out and fall, leaving ragged holes. Premature defoliation in severe cases.",
+    "organic_treatment": [
+      "Copper-based fungicides (Bordeaux mixture) applied preventively.",
+      "Remove and destroy fallen infected leaves."
+    ],
+    "chemical_treatment": [
+      "Mancozeb — protectant fungicide.",
+      "Azoxystrobin — systemic strobilurin for extended protection.",
+      "Tebuconazole — DMI with systemic curative activity."
+    ],
+    "prevention": [
+      "Maintain good canopy ventilation.",
+      "Avoid wetting leaves with irrigation.",
+      "Apply protective fungicide sprays before anticipated rain events."
+    ]
+  },
+  {
+    "class_name": "grape_healthy",
+    "common_name": "Healthy Grape Leaf",
+    "cause": "N/A",
+    "symptoms": "Leaves are green and vigorous with no spots, discoloration, or lesions.",
+    "organic_treatment": [],
+    "chemical_treatment": [],
+    "prevention": [
+      "Monitor regularly for downy/powdery mildew, black rot, and Botrytis.",
+      "Maintain balanced canopy density for airflow."
+    ]
+  },
+  {
+    "class_name": "citrus_greening",
+    "common_name": "Citrus Greening (Huanglongbing / HLB)",
+    "cause": "Candidatus Liberibacter asiaticus (bacterium), transmitted by Asian citrus psyllid (Diaphorina citri)",
+    "symptoms": "Asymmetric, blotchy mottling of leaves (yellow and green patches that do not follow vein pattern). Fruit are lopsided, bitter, and remain green ('greening'). Stunted shoots with upright, yellowing leaves (blotchy mottle). Roots deteriorate severely.",
+    "organic_treatment": [
+      "No cure; remove and destroy infected trees to prevent spread.",
+      "Thermotherapy (heat treatment at 45°C for 3 hours) — reduces but does not eliminate the bacteria.",
+      "Control Asian citrus psyllid with neem oil or spinosad-based insecticides."
+    ],
+    "chemical_treatment": [
+      "Oxytetracycline (OTC) trunk injections — reduces symptoms temporarily, not curative.",
+      "Penicillin injections (experimental, not widely approved or available).",
+      "Psyllid control: imidacloprid soil drenches, foliar pyrethroid sprays."
+    ],
+    "prevention": [
+      "Use certified HLB-free planting material.",
+      "Establish psyllid control programs around nurseries and orchards.",
+      "Scout regularly for psyllid nymphs (waxy, blue-green secretions) on new flushes.",
+      "Establish windbreaks to reduce psyllid migration.",
+      "Report suspected HLB to local plant health authorities immediately."
+    ]
+  },
+  {
+    "class_name": "peach_bacterial_spot",
+    "common_name": "Peach Bacterial Spot",
+    "cause": "Xanthomonas arboricola pv. pruni (bacterium)",
+    "symptoms": "Water-soaked spots on leaves that turn brown with purple-red halos, often surrounded by a yellow halo. Lesions may fall out, creating a 'shot-hole' appearance. Fruit shows dark, sunken, scab-like lesions that crack. Shoot cankers with dark, water-soaked lesions.",
+    "organic_treatment": [
+      "Copper-based bactericides (copper hydroxide, copper sulfate) applied from bud-swell through summer.",
+      "Kaolin clay particle film to reduce infection."
+    ],
+    "chemical_treatment": [
+      "Oxytetracycline (Mycoshield) — antibiotic, apply every 3–5 days during bloom.",
+      "Copper hydroxide (Kocide) — protectant, multiple applications throughout season."
+    ],
+    "prevention": [
+      "Plant resistant peach varieties.",
+      "Avoid overhead irrigation; drip irrigation reduces leaf wetness.",
+      "Prune out and destroy infected shoots and branches.",
+      "Protect trees from wind-driven rain that spreads the bacterium."
+    ]
+  },
+  {
+    "class_name": "peach_healthy",
+    "common_name": "Healthy Peach Leaf",
+    "cause": "N/A",
+    "symptoms": "Leaves are glossy green with no spots, shot holes, or yellowing.",
+    "organic_treatment": [],
+    "chemical_treatment": [],
+    "prevention": [
+      "Scout for peach leaf curl, bacterial spot, and brown rot.",
+      "Apply dormant copper sprays before bud swell each spring."
+    ]
+  },
+  {
+    "class_name": "pepper_bacterial_spot",
+    "common_name": "Pepper Bacterial Spot",
+    "cause": "Xanthomonas euvesicatoria (bacterium)",
+    "symptoms": "Small, water-soaked lesions on leaves that enlarge and turn brown with yellow halos. Centres may dry and drop out (shot-hole). Fruit shows raised, blister-like spots that darken and become scabby, cracking as they age.",
+    "organic_treatment": [
+      "Copper-based bactericides applied preventively, every 5–7 days.",
+      "Avoid overhead watering; drip irrigation preferred."
+    ],
+    "chemical_treatment": [
+      "Copper hydroxide (Kocide 3000) — preventive applications.",
+      "Copper + mancozeb tank mix — enhances copper effectiveness, reduces resistance risk.",
+      "Acibenzolar-S-methyl (Actigard) — systemic acquired resistance inducer."
+    ],
+    "prevention": [
+      "Use certified disease-free seed and transplants.",
+      "Rotate peppers with non-Solanaceous crops for 2+ years.",
+      "Avoid working in fields when plants are wet.",
+      "Plant resistant pepper varieties where available."
+    ]
+  },
+  {
+    "class_name": "pepper_healthy",
+    "common_name": "Healthy Bell Pepper Leaf",
+    "cause": "N/A",
+    "symptoms": "Leaves are deep green, firm, and free of spots or lesions.",
+    "organic_treatment": [],
+    "chemical_treatment": [],
+    "prevention": [
+      "Monitor for early signs of bacterial spot, Phytophthora, and aphid infestations.",
+      "Maintain consistent soil moisture to prevent physiological disorders."
+    ]
+  },
+  {
+    "class_name": "potato_early_blight",
+    "common_name": "Potato Early Blight",
+    "cause": "Alternaria solani (fungus)",
+    "symptoms": "Small, dark-brown lesions with concentric rings (target-board pattern) on lower, older leaves first. Yellow halo may surround lesions. Severely infected leaves yellow and drop. Tubers may develop dry, dark, sunken lesions.",
+    "organic_treatment": [
+      "Copper-based fungicides (Bordeaux mixture, copper hydroxide) applied every 7–10 days.",
+      "Neem oil spray — provides some suppression.",
+      "Bacillus subtilis (Serenade) — biological fungicide.",
+      "Remove and destroy infected lower leaves."
+    ],
+    "chemical_treatment": [
+      "Chlorothalonil (Bravo) — broad-spectrum contact fungicide, apply preventively.",
+      "Azoxystrobin (Quadris) — systemic strobilurin.",
+      "Difenoconazole (Score) — DMI with both curative and preventive activity.",
+      "Mancozeb + metalaxyl (Ridomil Gold MZ) — broad spectrum."
+    ],
+    "prevention": [
+      "Plant certified disease-free seed potatoes.",
+      "Maintain plant vigour with adequate nitrogen and potassium.",
+      "Use drip irrigation to keep foliage dry.",
+      "Rotate with non-host crops for 2–3 years.",
+      "Plant early to avoid the late-season period when early blight is most severe."
+    ]
+  },
+  {
+    "class_name": "potato_late_blight",
+    "common_name": "Potato Late Blight",
+    "cause": "Phytophthora infestans (oomycete, water mold)",
+    "symptoms": "Pale green to brown, water-soaked lesions on leaf margins and tips that expand rapidly. White sporulation visible on lesion undersides in humid conditions. Entire foliage can collapse within days. Tubers show reddish-brown internal rot.",
+    "organic_treatment": [
+      "Copper-based fungicides (Bordeaux mixture) — the most effective organic option. Apply every 5–7 days in cool, wet weather.",
+      "Remove and destroy infected plant material immediately.",
+      "Do not compost infected tubers or foliage."
+    ],
+    "chemical_treatment": [
+      "Metalaxyl + mancozeb (Ridomil Gold MZ) — systemic oomycide with broad-spectrum contact.",
+      "Dimethomorph (Forum) — phenylamide oomycide.",
+      "Mandipropamid (Revus) — CAA fungicide with translaminar movement.",
+      "Fluopicolide (Infinito) — highly effective systemic oomycide."
+    ],
+    "prevention": [
+      "Plant late blight resistant varieties (e.g., Sarpo Mira, Defender).",
+      "Use certified disease-free seed potatoes.",
+      "Destroy volunteer potato plants which serve as green bridges.",
+      "Hill soil around potato stems to protect tubers from spores washing in.",
+      "Monitor weather: cool (10–20°C) and wet conditions are highest risk. Begin fungicide program prophylactically."
+    ]
+  },
+  {
+    "class_name": "potato_healthy",
+    "common_name": "Healthy Potato Leaf",
+    "cause": "N/A",
+    "symptoms": "Leaves are green and firm without any lesions, blights, or yellowing.",
+    "organic_treatment": [],
+    "chemical_treatment": [],
+    "prevention": [
+      "Scout for late blight weekly during cool, wet weather.",
+      "Apply preventive copper sprays if late blight pressure is high regionally."
+    ]
+  },
+  {
+    "class_name": "raspberry_healthy",
+    "common_name": "Healthy Raspberry Leaf",
+    "cause": "N/A",
+    "symptoms": "Leaves are green and healthy with no spots or discoloration.",
+    "organic_treatment": [],
+    "chemical_treatment": [],
+    "prevention": [
+      "Monitor for raspberry leaf spot, cane blight, and spider mites.",
+      "Prune out old canes after harvest to reduce disease pressure."
+    ]
+  },
+  {
+    "class_name": "soybean_healthy",
+    "common_name": "Healthy Soybean Leaf",
+    "cause": "N/A",
+    "symptoms": "Leaves are fully green with no lesions, rust pustules, or chlorosis.",
+    "organic_treatment": [],
+    "chemical_treatment": [],
+    "prevention": [
+      "Scout for soybean rust, Sudden Death Syndrome, and aphid populations.",
+      "Maintain good canopy closure for competitive weed suppression."
+    ]
+  },
+  {
+    "class_name": "squash_powdery_mildew",
+    "common_name": "Squash Powdery Mildew",
+    "cause": "Podosphaera xanthii / Erysiphe cichoracearum (fungi)",
+    "symptoms": "Distinctive white to grey powdery coating on upper and lower leaf surfaces. Affected leaves may yellow, wither, and die prematurely. Severe infections reduce yield and quality. Fruit may also show powdery patches.",
+    "organic_treatment": [
+      "Potassium bicarbonate (Kaligreen, Milstop) — highly effective contact treatment.",
+      "Sulfur-based fungicide — apply every 7 days but avoid in hot weather (>32°C) to prevent phytotoxicity.",
+      "Neem oil (1–2%) spray every 7–10 days.",
+      "Milk spray (40% milk:60% water) — some evidence of effectiveness.",
+      "Bacillus subtilis QST 713 (Serenade) — biological control."
+    ],
+    "chemical_treatment": [
+      "Myclobutanil (Rally) — DMI fungicide, excellent efficacy.",
+      "Trifloxystrobin (Flint) — strobilurin with preventive and curative activity.",
+      "Quinoxyfen — specific powdery mildew fungicide."
+    ],
+    "prevention": [
+      "Plant resistant varieties (many modern squash varieties have PM resistance).",
+      "Avoid excessive nitrogen fertilisation.",
+      "Space plants to maximise airflow.",
+      "Begin spray program when first white patches appear — do not wait."
+    ]
+  },
+  {
+    "class_name": "strawberry_leaf_scorch",
+    "common_name": "Strawberry Leaf Scorch",
+    "cause": "Diplocarpon earliana (fungus)",
+    "symptoms": "Small, irregular purple-red spots on upper leaf surfaces. Spots enlarge and coalesce, causing large areas of scorched, reddish-brown tissue. Unlike leaf spot, centres do not develop a light-coloured centre. Severely affected leaves wither and die.",
+    "organic_treatment": [
+      "Copper-based fungicides applied from early spring.",
+      "Remove and destroy infected leaves promptly.",
+      "Renovate beds after harvest by mowing foliage and thinning plants."
+    ],
+    "chemical_treatment": [
+      "Captan — broad-spectrum protectant fungicide.",
+      "Thiram — protectant, apply before rain events.",
+      "Myclobutanil — systemic DMI fungicide for curative activity."
+    ],
+    "prevention": [
+      "Plant disease-free certified transplants.",
+      "Use drip irrigation to keep foliage dry.",
+      "Ensure good air circulation by proper plant spacing.",
+      "Rotate strawberry beds every 3–4 years."
+    ]
+  },
+  {
+    "class_name": "strawberry_healthy",
+    "common_name": "Healthy Strawberry Leaf",
+    "cause": "N/A",
+    "symptoms": "Leaves are trifoliate, deep green, and free of spots or scorching.",
+    "organic_treatment": [],
+    "chemical_treatment": [],
+    "prevention": [
+      "Scout for leaf scorch, powdery mildew, Botrytis, and angular leaf spot.",
+      "Renovate beds after harvest to reduce disease buildup."
+    ]
+  },
+  {
+    "class_name": "tomato_bacterial_spot",
+    "common_name": "Tomato Bacterial Spot",
+    "cause": "Xanthomonas perforans (bacterium)",
+    "symptoms": "Small, water-soaked, greasy-looking spots on leaves that enlarge and turn dark brown with yellow halos. Centres dry and fall out leaving shot holes. Fruit shows raised, blister-like spots that become scabby and rough.",
+    "organic_treatment": [
+      "Copper-based bactericides (copper hydroxide) — apply every 5–7 days.",
+      "Fixed copper + mancozeb tank mix — improves copper effectiveness."
+    ],
+    "chemical_treatment": [
+      "Copper hydroxide (Kocide 3000) — multiple preventive applications.",
+      "Acibenzolar-S-methyl (Actigard) — SAR inducer, tank-mix with copper."
+    ],
+    "prevention": [
+      "Use certified disease-free transplants and seed.",
+      "Avoid overhead irrigation.",
+      "Do not work in fields when foliage is wet.",
+      "Rotate with non-Solanaceous crops for 2+ years.",
+      "Stake and prune to improve canopy airflow."
+    ]
+  },
+  {
+    "class_name": "tomato_early_blight",
+    "common_name": "Tomato Early Blight",
+    "cause": "Alternaria solani (fungus)",
+    "symptoms": "Brown, target-board concentric ring lesions on lower, older leaves first. Lesions have a yellow halo. Infected leaves yellow and drop, progressing up the plant. Stem lesions near soil line cause collar rot in seedlings. Fruit lesions are dark, sunken, and leathery.",
+    "organic_treatment": [
+      "Copper-based fungicides (Bordeaux mixture) applied every 7–10 days from first symptom appearance.",
+      "Bacillus subtilis (Serenade) — biological fungicide.",
+      "Neem oil (Azadirachtin) spray every 7–14 days.",
+      "Bicarbonate sprays (baking soda solution) as a home remedy."
+    ],
+    "chemical_treatment": [
+      "Chlorothalonil (Bravo) — preventive contact fungicide.",
+      "Azoxystrobin (Quadris) — systemic strobilurin.",
+      "Difenoconazole (Revus Top) — DMI with curative activity.",
+      "Mancozeb + dimethomorph — broad spectrum with EBDC activity."
+    ],
+    "prevention": [
+      "Remove lower infected leaves as soon as detected.",
+      "Mulch around plants to reduce soil splash.",
+      "Use drip irrigation to keep foliage dry.",
+      "Rotate with non-Solanaceous crops for 2–3 years.",
+      "Plant resistant or tolerant tomato varieties."
+    ]
+  },
+  {
+    "class_name": "tomato_late_blight",
+    "common_name": "Tomato Late Blight",
+    "cause": "Phytophthora infestans (oomycete)",
+    "symptoms": "Greasy, pale green water-soaked lesions on leaf margins rapidly turning brown-black. White sporulation on leaf undersides during moist conditions. Fruit develops dark, greasy-looking brown rot that smells foul. Plant collapse can occur within 5–7 days in ideal conditions.",
+    "organic_treatment": [
+      "Copper-based fungicides (Bordeaux mixture) — most effective organic option. Apply every 5 days in wet weather.",
+      "Remove infected plant parts immediately and bag for disposal (do not compost)."
+    ],
+    "chemical_treatment": [
+      "Metalaxyl + mancozeb (Ridomil Gold MZ) — systemic oomycide with broad contact activity.",
+      "Mandipropamid (Revus) — CAA oomycide with excellent translaminar movement.",
+      "Fluopicolide (Infinito) — highly effective for control of resistant strains.",
+      "Cymoxanil (Curzate) — curative activity up to 3 days post-infection."
+    ],
+    "prevention": [
+      "Use resistant varieties (e.g., Mountain Merit, Defiant, Iron Lady).",
+      "Avoid overhead irrigation; use drip irrigation.",
+      "Stake plants well for good airflow.",
+      "Monitor disease forecasting systems (BlightCast) and begin preventive sprays.",
+      "Destroy infected plants promptly; do not leave rotting material in the field."
+    ]
+  },
+  {
+    "class_name": "tomato_leaf_mold",
+    "common_name": "Tomato Leaf Mold",
+    "cause": "Passalora fulva (syn. Cladosporium fulvum) (fungus)",
+    "symptoms": "Pale green to yellow spots on upper leaf surface with corresponding olive-green to grey-brown velvety sporulation on the underside. Infected leaves curl upward and dry out. Primarily a greenhouse/high-humidity disease.",
+    "organic_treatment": [
+      "Improve ventilation in greenhouse to reduce humidity below 85%.",
+      "Copper-based fungicides as a preventive spray.",
+      "Remove infected leaves promptly."
+    ],
+    "chemical_treatment": [
+      "Chlorothalonil — contact fungicide applied preventively.",
+      "Difenoconazole — DMI fungicide with curative activity.",
+      "Azoxystrobin — strobilurin for systemic protection."
+    ],
+    "prevention": [
+      "Use resistant tomato varieties (Cf-2, Cf-5 resistance genes).",
+      "Reduce greenhouse humidity by improving airflow and heating at night.",
+      "Space plants adequately for airflow.",
+      "Remove crop debris at end of season and disinfect greenhouse surfaces."
+    ]
+  },
+  {
+    "class_name": "tomato_septoria_leaf_spot",
+    "common_name": "Tomato Septoria Leaf Spot",
+    "cause": "Septoria lycopersici (fungus)",
+    "symptoms": "Numerous small (2–4 mm) circular spots with dark brown borders and lighter grey-tan centres on lower leaves. Tiny black pycnidia visible in lesion centres with a magnifying glass. Leaves yellow and fall, progressing upward rapidly in wet weather.",
+    "organic_treatment": [
+      "Copper-based fungicides every 7–10 days from first symptom detection.",
+      "Bacillus subtilis (Serenade) as a biological suppressive agent.",
+      "Remove lower infected leaves as soon as detected."
+    ],
+    "chemical_treatment": [
+      "Chlorothalonil (Bravo) — contact protectant, very effective.",
+      "Mancozeb — EBDC protectant fungicide.",
+      "Azoxystrobin — systemic strobilurin.",
+      "Difenoconazole — DMI with both curative and preventive action."
+    ],
+    "prevention": [
+      "Mulch around plants to reduce rain splash from soil.",
+      "Use drip irrigation.",
+      "Stake plants for improved airflow.",
+      "Rotate crops: avoid planting tomatoes in the same area for 2–3 years.",
+      "Remove all crop debris from previous season."
+    ]
+  },
+  {
+    "class_name": "tomato_spider_mites",
+    "common_name": "Tomato Two-Spotted Spider Mite",
+    "cause": "Tetranychus urticae (arachnid pest)",
+    "symptoms": "Fine yellow stippling on upper leaf surface from mite feeding. Leaves turn bronze or silver-grey and dry out. Fine webbing on leaf undersides and between stems in heavy infestations. Mites visible as tiny moving dots on leaf undersides.",
+    "organic_treatment": [
+      "Strong water spray to knock mites off leaves (repeat daily).",
+      "Insecticidal soap (potassium fatty acids) spray to leaf undersides every 3–5 days.",
+      "Neem oil (0.5–1%) spray targeting leaf undersides.",
+      "Release predatory mites: Phytoseiulus persimilis or Neoseiulus californicus.",
+      "Sulfur-based miticide in early infestations."
+    ],
+    "chemical_treatment": [
+      "Abamectin (Avid) — highly effective miticide, avoid overuse.",
+      "Spiromesifen (Oberon) — selective miticide.",
+      "Bifenazate (Floramite) — contact miticide with ovicidal activity.",
+      "Rotate between IRAC groups to prevent resistance."
+    ],
+    "prevention": [
+      "Avoid excessive nitrogen which promotes soft, susceptible tissue.",
+      "Maintain irrigation: water-stressed plants are more susceptible.",
+      "Scout leaf undersides weekly for early detection.",
+      "Avoid broad-spectrum insecticide applications that kill beneficial predators.",
+      "Use reflective mulch to disorient mites and other pests."
+    ]
+  },
+  {
+    "class_name": "tomato_target_spot",
+    "common_name": "Tomato Target Spot",
+    "cause": "Corynespora cassiicola (fungus)",
+    "symptoms": "Small, water-soaked lesions that develop brown centres with concentric rings (target pattern), similar to early blight but typically smaller. Affects leaves, stems, and fruit. Fruit lesions are sunken and may have secondary infections.",
+    "organic_treatment": [
+      "Copper-based fungicides applied preventively.",
+      "Remove infected leaves and debris."
+    ],
+    "chemical_treatment": [
+      "Chlorothalonil — broad-spectrum protectant.",
+      "Azoxystrobin — strobilurin with systemic activity.",
+      "Fluxapyroxad + pyraclostrobin (Priaxor) — SDHI + strobilurin combination."
+    ],
+    "prevention": [
+      "Plant resistant tomato varieties.",
+      "Improve canopy ventilation through staking and pruning.",
+      "Rotate with non-Solanaceous crops.",
+      "Use drip irrigation to minimise leaf wetness."
+    ]
+  },
+  {
+    "class_name": "tomato_yellow_leaf_curl_virus",
+    "common_name": "Tomato Yellow Leaf Curl Virus (TYLCV)",
+    "cause": "Tomato yellow leaf curl virus (TYLCV), transmitted by silverleaf whitefly (Bemisia tabaci biotype B)",
+    "symptoms": "Upward curling and cupping of young leaves. Leaves become small, crinkled, and show interveinal yellowing (chlorosis). Severely infected plants are stunted with a bushy, compact appearance. Fruit set is severely reduced.",
+    "organic_treatment": [
+      "No cure once a plant is infected — remove and destroy infected plants early.",
+      "Reflective silver/aluminium mulch to repel whiteflies.",
+      "Yellow sticky traps to monitor and reduce adult whitefly populations.",
+      "Neem oil or insecticidal soap to manage whitefly nymphs.",
+      "Release Encarsia formosa (parasitic wasp) for biological whitefly control in greenhouses."
+    ],
+    "chemical_treatment": [
+      "Imidacloprid (soil drench or transplant tray treatment) — systemic insecticide for whitefly control.",
+      "Spirotetramat (Movento) — systemic insecticide effective against whitefly nymphs.",
+      "Pyriproxyfen (Knack) — insect growth regulator targeting immature whiteflies."
+    ],
+    "prevention": [
+      "Plant TYLCV-resistant tomato varieties (widely available commercially).",
+      "Use insect-proof screens in greenhouses.",
+      "Manage weeds that serve as alternative hosts for whiteflies.",
+      "Establish a 500 m buffer zone between new plantings and older, infected crops.",
+      "Monitor whitefly populations and treat prophylactically at transplanting."
+    ]
+  },
+  {
+    "class_name": "tomato_mosaic_virus",
+    "common_name": "Tomato Mosaic Virus (ToMV)",
+    "cause": "Tomato mosaic virus (ToMV), mechanically transmitted (contact, tools, hands, pollen)",
+    "symptoms": "Mosaic pattern of light and dark green areas on leaves. Leaves may be distorted, blistered, or fern-leaf (elongated). Young plants may be severely stunted. Internal browning of fruit walls ('internal browning') may occur in some strains.",
+    "organic_treatment": [
+      "No cure — remove and destroy severely infected plants.",
+      "Wash hands with soap before handling plants.",
+      "Disinfect tools with 10% bleach solution or 70% isopropyl alcohol between plants.",
+      "Milk spray on tools and hands before handling plants (denatures virus proteins)."
+    ],
+    "chemical_treatment": [
+      "No effective chemical control for virus.",
+      "Manage aphid vectors with neonicotinoids if aphid-transmitted strains are present (consult local extension)."
+    ],
+    "prevention": [
+      "Use ToMV-resistant or ToMV-tolerant tomato varieties.",
+      "Use certified virus-free seed; treat seeds with hot water (25 min at 50°C).",
+      "Do not smoke or use tobacco near tomato plants (tobacco mosaic virus can infect tomatoes).",
+      "Eliminate weeds that act as alternative hosts.",
+      "Minimise handling of plants — ToMV spreads readily by contact."
+    ]
+  },
+  {
+    "class_name": "tomato_healthy",
+    "common_name": "Healthy Tomato Leaf",
+    "cause": "N/A",
+    "symptoms": "Leaves are deep green, pinnate compound leaves with no spots, yellowing, or distortion.",
+    "organic_treatment": [],
+    "chemical_treatment": [],
+    "prevention": [
+      "Scout weekly for early blight, late blight, Septoria leaf spot, and pest infestations.",
+      "Maintain consistent watering to prevent physiological leaf roll."
+    ]
+  },
+  {
+    "class_name": "healthy",
+    "common_name": "Healthy Plant Leaf",
+    "cause": "N/A",
+    "symptoms": "No disease signs detected. The leaf appears healthy.",
+    "organic_treatment": [],
+    "chemical_treatment": [],
+    "prevention": [
+      "Continue regular monitoring.",
+      "Maintain balanced nutrition, proper irrigation, and good sanitation practices."
+    ]
+  },
+  {
+    "class_name": "__unknown__",
+    "common_name": "Unknown / Not in Knowledge Base",
+    "cause": "Not identified",
+    "symptoms": "The detected class was not found in the local knowledge base. Please consult a plant pathologist or local agricultural extension service.",
+    "organic_treatment": ["Consult a local agricultural extension officer or certified crop advisor."],
+    "chemical_treatment": ["No recommendation available without confirmed diagnosis."],
+    "prevention": [
+      "Maintain general good agricultural practices.",
+      "Practice crop rotation and use of certified disease-free planting material.",
+      "Scout regularly and report unusual symptoms to plant health authorities."
+    ]
+  }
+]

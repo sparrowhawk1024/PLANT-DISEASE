@@ -1,0 +1,230 @@
+{
+  "apple_black_rot": {
+    "class_id": 0,
+    "canonical_name": "apple_black_rot",
+    "in_plantvillage": true,
+    "in_plantdoc": false
+  },
+  "apple_cedar_rust": {
+    "class_id": 1,
+    "canonical_name": "apple_cedar_rust",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "apple_healthy": {
+    "class_id": 2,
+    "canonical_name": "apple_healthy",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "apple_scab": {
+    "class_id": 3,
+    "canonical_name": "apple_scab",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "blueberry_healthy": {
+    "class_id": 4,
+    "canonical_name": "blueberry_healthy",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "cherry_healthy": {
+    "class_id": 5,
+    "canonical_name": "cherry_healthy",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "cherry_powdery_mildew": {
+    "class_id": 6,
+    "canonical_name": "cherry_powdery_mildew",
+    "in_plantvillage": true,
+    "in_plantdoc": false
+  },
+  "citrus_greening": {
+    "class_id": 7,
+    "canonical_name": "citrus_greening",
+    "in_plantvillage": true,
+    "in_plantdoc": false
+  },
+  "corn_common_rust": {
+    "class_id": 8,
+    "canonical_name": "corn_common_rust",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "corn_gray_leaf_spot": {
+    "class_id": 9,
+    "canonical_name": "corn_gray_leaf_spot",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "corn_healthy": {
+    "class_id": 10,
+    "canonical_name": "corn_healthy",
+    "in_plantvillage": true,
+    "in_plantdoc": false
+  },
+  "corn_northern_leaf_blight": {
+    "class_id": 11,
+    "canonical_name": "corn_northern_leaf_blight",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "grape_black_measles": {
+    "class_id": 12,
+    "canonical_name": "grape_black_measles",
+    "in_plantvillage": true,
+    "in_plantdoc": false
+  },
+  "grape_black_rot": {
+    "class_id": 13,
+    "canonical_name": "grape_black_rot",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "grape_healthy": {
+    "class_id": 14,
+    "canonical_name": "grape_healthy",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "grape_leaf_blight": {
+    "class_id": 15,
+    "canonical_name": "grape_leaf_blight",
+    "in_plantvillage": true,
+    "in_plantdoc": false
+  },
+  "peach_bacterial_spot": {
+    "class_id": 16,
+    "canonical_name": "peach_bacterial_spot",
+    "in_plantvillage": true,
+    "in_plantdoc": false
+  },
+  "peach_healthy": {
+    "class_id": 17,
+    "canonical_name": "peach_healthy",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "pepper_bacterial_spot": {
+    "class_id": 18,
+    "canonical_name": "pepper_bacterial_spot",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "pepper_healthy": {
+    "class_id": 19,
+    "canonical_name": "pepper_healthy",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "potato_early_blight": {
+    "class_id": 20,
+    "canonical_name": "potato_early_blight",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "potato_healthy": {
+    "class_id": 21,
+    "canonical_name": "potato_healthy",
+    "in_plantvillage": true,
+    "in_plantdoc": false
+  },
+  "potato_late_blight": {
+    "class_id": 22,
+    "canonical_name": "potato_late_blight",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "raspberry_healthy": {
+    "class_id": 23,
+    "canonical_name": "raspberry_healthy",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "soybean_healthy": {
+    "class_id": 24,
+    "canonical_name": "soybean_healthy",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "squash_powdery_mildew": {
+    "class_id": 25,
+    "canonical_name": "squash_powdery_mildew",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "strawberry_healthy": {
+    "class_id": 26,
+    "canonical_name": "strawberry_healthy",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "strawberry_leaf_scorch": {
+    "class_id": 27,
+    "canonical_name": "strawberry_leaf_scorch",
+    "in_plantvillage": true,
+    "in_plantdoc": false
+  },
+  "tomato_bacterial_spot": {
+    "class_id": 28,
+    "canonical_name": "tomato_bacterial_spot",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "tomato_early_blight": {
+    "class_id": 29,
+    "canonical_name": "tomato_early_blight",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "tomato_healthy": {
+    "class_id": 30,
+    "canonical_name": "tomato_healthy",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "tomato_late_blight": {
+    "class_id": 31,
+    "canonical_name": "tomato_late_blight",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "tomato_leaf_mold": {
+    "class_id": 32,
+    "canonical_name": "tomato_leaf_mold",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "tomato_mosaic_virus": {
+    "class_id": 33,
+    "canonical_name": "tomato_mosaic_virus",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "tomato_septoria_leaf_spot": {
+    "class_id": 34,
+    "canonical_name": "tomato_septoria_leaf_spot",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "tomato_spider_mites": {
+    "class_id": 35,
+    "canonical_name": "tomato_spider_mites",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  },
+  "tomato_target_spot": {
+    "class_id": 36,
+    "canonical_name": "tomato_target_spot",
+    "in_plantvillage": true,
+    "in_plantdoc": false
+  },
+  "tomato_yellow_leaf_curl_virus": {
+    "class_id": 37,
+    "canonical_name": "tomato_yellow_leaf_curl_virus",
+    "in_plantvillage": true,
+    "in_plantdoc": true
+  }
+}

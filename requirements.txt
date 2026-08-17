@@ -1,0 +1,24 @@
+# ─────────────────────────────────────────────────────────────
+# Plant Disease Detector – requirements.txt
+# Install with:  pip install -r requirements.txt
+# For GPU (CUDA 11.8) PyTorch is pulled automatically by ultralytics.
+# ─────────────────────────────────────────────────────────────
+
+# Core detection framework
+ultralytics>=8.2.0          # YOLOv8 training + inference + export
+
+# Image processing
+opencv-python>=4.9.0        # contour-based pseudo-bbox generation
+Pillow>=10.3.0              # image loading in streamlit app
+
+# Inference (no PyTorch needed at runtime)
+onnxruntime-gpu>=1.18.0     # GPU-accelerated ONNX inference (falls back to CPU if no GPU)
+
+# Demo UI
+streamlit>=1.35.0
+
+# Utilities
+numpy>=1.26.0
+PyYAML>=6.0.1
+tqdm>=4.66.0
+scipy>=1.13.0               # stratified split helper

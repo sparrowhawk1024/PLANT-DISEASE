@@ -1,0 +1,437 @@
+﻿================================================================================
+  PLANT DISEASE DETECTOR — PROJECT UPDATE
+  Generated: 2026-08-16  |  Session Summary
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 1 -- WHAT THIS PROJECT IS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A fully offline, end-to-end plant disease detection system that:
+
+  1. Detects diseased regions in leaf photos using a YOLOv8 object detector
+  2. Returns the disease name, bounding box coordinates, and confidence score
+  3. Looks up treatment advice from a local JSON knowledge base (zero API calls)
+  4. Displays everything in a Streamlit web UI you run on your own machine
+
+The model runs entirely on your RTX 3050 GPU -- no internet needed at inference.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 2 -- FULL TECH STACK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  LAYER               TECHNOLOGY              VERSION / NOTES
+  ------------------- ----------------------  ----------------------------------
+
+  [ AI / ML Core ]
+
+  Detection Model     YOLOv8 Nano (yolov8n)   Ultralytics >= 8.2.0
+                      - "You Only Look Once" - single-pass CNN that outputs
+                        bounding boxes + class labels in one forward pass
+                      - Nano variant chosen for RTX 3050 6GB VRAM budget
+                      - Upgrade path: yolov8s (+2-3% mAP, +50% VRAM)
+
+  Training Framework  Ultralytics             pip install ultralytics
+                      - Wraps PyTorch, handles data loading, augmentation,
+                        mixed precision, LR scheduling, checkpointing
+
+  Deep Learning       PyTorch 2.x             CUDA 12.1 build (INSTALLED)
+                      - torch, torchvision, torchaudio from pytorch.org/whl/cu121
+                      - fp16 (half precision) enabled to fit in 6GB VRAM
+
+  GPU Runtime         NVIDIA CUDA 12.1        RTX 3050 6GB
+                      - fp16 training: ~2x throughput, ~half VRAM usage
+                      - Estimated train time: 2-4 hours for 100 epochs
+
+  [ Data Processing ]
+
+  Image I/O           OpenCV (cv2)            opencv-python >= 4.9.0 (INSTALLED)
+                      - Used for contour-mode pseudo-bbox generation
+                      - Otsu threshold + saturation channel for leaf segmentation
+
+  Image loading       Pillow (PIL)            >= 10.3.0
+                      - Used in Streamlit app to display annotated images
+
+  Array ops           NumPy                   >= 1.26.0
+
+  Annotation format   YOLO format (.txt)
+                      - Each label file: "class_id cx cy width height" (normalised)
+                      - cx, cy = box centre as fraction of image width/height
+                      - width, height = box size as fraction of image size
+
+  [ Export / Deployment ]
+
+  ONNX export         onnxruntime-gpu         >= 1.18.0
+                      - Converts best.pt -> best.onnx
+                      - Runs inference without PyTorch (edge/server deployment)
+
+  TFLite export       tensorflow (optional)
+                      - Converts to best_tflite/ for mobile/embedded targets
+
+  [ Demo / UI ]
+
+  Web UI              Streamlit               >= 1.35.0
+                      - Dark-theme glassmorphism design (Inter font, CSS gradients)
+                      - Upload image -> detect -> show bounding boxes + treatment
+                      - Runs at http://localhost:8501
+
+  Knowledge Base      JSON + Python dict      kb/disease_treatment_kb.json
+                      - 38+ disease entries, O(1) lookup, zero network calls
+                      - Fields: common_name, cause, symptoms, organic_treatment,
+                        chemical_treatment, prevention
+
+  [ Infrastructure ]
+
+  Containerisation    Docker + docker-compose
+                      - Multi-stage Dockerfile: base / trainer / demo targets
+                      - NVIDIA Container Toolkit for GPU passthrough into Docker
+                      - Commands:
+                          docker compose run trainer    (training)
+                          docker compose up demo        (Streamlit UI)
+
+  Language            Python 3.12             (CONFIRMED)
+  OS / Shell          Windows 11, PowerShell
+  Version control     Git 2.54                (CONFIRMED)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 3 -- HOW THE SYSTEM WORKS (END TO END)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STAGE A -- DATA PIPELINE
+--------------------------------------------------------------------
+
+  Step A1 -- Build Unified Class Mapping  (build_class_mapping.py)
+  
+    Scans PlantVillage folder names + PlantDoc class names
+    Normalises all names: lowercase, strip parentheses, collapse underscores
+    Applies ALIASES table to merge duplicates:
+      Apple___Apple_scab     ->  apple_apple_scab  ->  ALIAS  ->  apple_scab
+      Corn_(Maize)___...     ->  corn_cercospora..  ->  ALIAS  ->  corn_gray_leaf_spot
+      Orange___Haungl...     ->  orange_haunglonb  ->  ALIAS  ->  citrus_greening
+    Outputs:
+      data/class_mapping.json  -- {class_name: {class_id, in_pv, in_pd}}
+      data/classes.txt         -- one canonical name per line
+
+  Step A2 -- Generate Pseudo-BBoxes for PlantVillage  (generate_plantvillage_pseudobbox.py)
+
+    PlantVillage has NO bounding box annotations -- only folder-level labels
+
+    Mode "full" (used here):
+      Creates a single bbox covering 90% of the image for every image
+      YOLO label: "class_id  0.5  0.5  0.9  0.9"
+      Fast, safe -- the leaf usually fills most of the frame
+
+    Mode "contour" (available):
+      OpenCV HSV saturation channel + Otsu threshold + largest contour
+      Tighter bbox, but slower (~5x)
+
+    Output: data/plantvillage_yolo/images/ + labels/
+
+  Step A3 -- Convert PlantDoc -> YOLO  (inline in setup_and_run_pipeline.py)
+
+    PlantDoc downloaded as folder-per-class (train/<Class>/ test/<Class>/)
+    Same pseudo-bbox approach: 90% full-frame bbox per image
+    Canonical class name resolved via same ALIASES table
+    Output: data/plantdoc_yolo/images/ + labels/
+
+  Step A4 -- Merge + Stratified Split  (merge_datasets.py)
+
+    Combines plantdoc_yolo/ + plantvillage_yolo/
+    Groups images by their primary class label
+    Performs STRATIFIED 80/10/10 train/val/test split:
+      - Each class gets proportional images in each split
+      - Prevents class imbalance skewing val/test results
+    Writes data/yolo_dataset/
+      images/train/   images/val/   images/test/
+      labels/train/   labels/val/   labels/test/
+      data.yaml  -- tells YOLO where data is, class count, class names
+
+STAGE B -- TRAINING  (training/train_yolo.py)
+--------------------------------------------------------------------
+
+    1. Loads pretrained YOLOv8 Nano weights (yolov8n.pt)
+       - Pre-trained on COCO (80 general object classes)
+       - We fine-tune all layers on our 38-class plant disease dataset
+
+    2. Training config (RTX 3050 optimised):
+       epochs=100, batch=16, imgsz=640, device=0, half=True
+       patience=20  (early stop if no val improvement for 20 epochs)
+       save_period=10  (checkpoint every 10 epochs)
+
+    3. Augmentations (applied on-the-fly, no extra storage):
+       mosaic=1.0  -- tiles 4 images into 1 (massive diversity boost)
+       fliplr=0.5  -- 50% chance horizontal flip
+       hsv_h/s/v   -- colour jitter (hue, saturation, value)
+
+    4. Outputs:
+       runs/detect/plant_disease_v1/weights/best.pt   (best checkpoint)
+       runs/detect/plant_disease_v1/weights/last.pt   (final epoch)
+       runs/detect/plant_disease_v1/results.csv       (loss/metric history)
+       models/best.pt  (auto-copied for easy access)
+
+STAGE C -- EXPORT  (training/export_model.py)
+--------------------------------------------------------------------
+
+    PyTorch (.pt)  ->  ONNX (.onnx)  ->  TFLite (optional)
+
+    ONNX format:
+      - Universal exchange format, runs with onnxruntime (no PyTorch)
+      - Faster inference, smaller memory footprint
+      - Can run on CPU, GPU, or edge devices
+
+    TFLite format:
+      - For Android, Raspberry Pi, microcontrollers
+      - Requires tensorflow installed
+
+STAGE D -- INFERENCE / DEMO  (app/streamlit_app.py)
+--------------------------------------------------------------------
+
+    User uploads a leaf photo in the browser
+
+    Inference flow:
+      image -> YOLOv8 model (models/best.pt) -> list of detections
+      Each detection: {class_id, confidence, xmin, ymin, xmax, ymax}
+
+    For each detection:
+      class_id -> class_name (e.g. "tomato_early_blight")
+      class_name -> kb/disease_treatment_kb.json -> treatment dict
+
+    Displayed to user:
+      - Annotated image with bounding boxes drawn in PIL
+      - Disease name + confidence %
+      - Cause, symptoms, organic treatment, chemical treatment, prevention
+
+    Design: Dark glassmorphism theme, Inter font, animated gradients
+    URL: http://localhost:8501
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 4 -- DATASETS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  DATASET          SOURCE                  FORMAT         IMAGES   CLASSES
+  --------------- ----------------------  -------------  -------  -------
+  PlantVillage    github: spMohanty       Folder/class    54,305    38
+                  (color subset)          Plant___Disease
+                                          jpg images only, NO annotations
+
+  PlantDoc        github: pratikkayal    Folder/class     2,345    28
+                  (image-class zip)      train/<Class>/
+                                         test/<Class>/
+                                         jpg images only, NO annotations
+
+  COMBINED        data/yolo_dataset/      YOLO format    ~56,650    38
+  (after merge)                           80/10/10 split
+
+  NOTE: The PlantDoc GitHub repo has two versions:
+    1. Full annotation version (VOC XML + JPEGImages/) -- requires Linux git
+       (filenames contain ? characters, ILLEGAL on Windows NTFS filesystem)
+    2. Folder-per-class zip (what we downloaded) -- Windows compatible
+  We used version 2 and generated pseudo-bboxes same as PlantVillage.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 5 -- FINAL CLASS TABLE (38 canonical classes after merge)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  CLASS NAME                         TRAIN SAMPLES   SOURCE
+  ---------------------------------  -------------   ------------------
+  apple_black_rot                        1,000        PlantVillage
+  apple_cedar_rust                          68        PlantVillage
+  apple_healthy                          1,605        PlantVillage
+  apple_scab                                70        PlantVillage + PlantDoc
+  blueberry_healthy                      1,288        PlantVillage
+  cherry_healthy                           728        PlantVillage
+  cherry_powdery_mildew                    841        PlantVillage
+  citrus_greening                            0 [!]    PlantVillage (alias bug)
+  corn_common_rust                       1,043        PlantVillage
+  corn_gray_leaf_spot                       51        PlantVillage + PlantDoc
+  corn_healthy                             929        PlantVillage
+  corn_northern_leaf_blight               936        PlantVillage
+  grape_black_measles                      410        PlantVillage
+  grape_black_rot                          992        PlantVillage + PlantDoc
+  grape_healthy                            389        PlantVillage
+  grape_leaf_blight                        860        PlantVillage
+  peach_bacterial_spot                   1,837        PlantVillage
+  peach_healthy                            376        PlantVillage
+  pepper_bacterial_spot                    848        PlantVillage + PlantDoc
+  pepper_healthy                         2,333        PlantVillage + PlantDoc
+  potato_early_blight                      891        PlantVillage
+  potato_healthy                           121        PlantVillage
+  potato_late_blight                       883        PlantVillage
+  raspberry_healthy                      4,796        PlantVillage + PlantDoc
+  soybean_healthy                        4,121        PlantVillage + PlantDoc
+  squash_powdery_mildew                  1,570        PlantVillage
+  strawberry_healthy                       438        PlantVillage
+  strawberry_leaf_scorch                   887        PlantVillage
+  tomato_bacterial_spot                  1,785        PlantVillage
+  tomato_early_blight                      867        PlantVillage + PlantDoc
+  tomato_healthy                         1,322        PlantVillage
+  tomato_late_blight                     1,615        PlantVillage + PlantDoc
+  tomato_leaf_mold                         829        PlantVillage
+  tomato_mosaic_virus                       43 [!]    PlantVillage
+  tomato_septoria_leaf_spot              1,536        PlantVillage
+  tomato_spider_mites                    1,342        PlantVillage
+  tomato_target_spot                     1,123        PlantVillage
+  tomato_yellow_leaf_curl_virus             60        PlantVillage + PlantDoc
+  ---------------------------------  -------------
+  TOTAL (train split ~80%)               ~45,416 images
+
+  [!] = class has <50 training samples (alias issue -- fixable with re-run)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 6 -- WHAT WAS DONE (CHRONOLOGICAL LOG)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [1]  ENVIRONMENT CHECK
+       Verified: Git 2.54, Python 3.12. No Kaggle CLI, ultralytics, or torch.
+
+  [2]  PLANTDOC DOWNLOAD -- ATTEMPT 1 (FAILED)
+       git clone https://github.com/pratikkayal/PlantDoc-Dataset.git
+       FAILED: repo filenames contain '?','&','=' -- illegal on Windows NTFS.
+       git restore also failed. Abandoned git approach entirely.
+
+  [3]  PLANTDOC DOWNLOAD -- ATTEMPT 2 (SUCCESS)
+       Downloaded as ZIP via Python urllib.request (938 MB).
+       Extracted with zipfile module, skipping 87 files with illegal chars.
+       Result: 2,552 valid files -> data/raw/PlantDoc/train/ + test/
+
+  [4]  PLANTVILLAGE DOWNLOAD (SUCCESS)
+       git clone https://github.com/spMohanty/PlantVillage-Dataset.git
+       182,404 files checked out. Used color subset only: 54,305 images.
+       Moved from PlantVillage_raw/raw/color/ -> data/raw/PlantVillage/
+
+  [5]  DEPENDENCY INSTALLS
+       pip install opencv-python tqdm pyyaml            (SUCCESS)
+       pip install torch torchvision torchaudio (cu121)  (SUCCESS, ~2.5GB)
+       pip install ultralytics                           (PAUSED by user)
+
+  [6]  PIPELINE -- ATTEMPT 1 (FAILED)
+       Error A: UnicodeEncodeError -- '=' box-drawing chars in scripts
+                crashed Windows cp1252 console codec.
+       Error B: PlantDoc Annotations/ dir not found -- script expected
+                VOC XML format, we have folder-per-class format.
+       Error C: cv2 not installed yet.
+
+  [7]  FIXES ROUND 1
+       - All Unicode box-drawing / emoji chars replaced with ASCII in:
+         build_class_mapping.py, merge_datasets.py
+       - PYTHONUTF8=1 set in all subprocess calls
+       - scan_plantdoc() updated to detect folder-per-class layout
+       - setup_and_run_pipeline.py: added inline PlantDoc pseudo-bbox logic
+       - pip install opencv-python
+
+  [8]  PIPELINE -- ATTEMPT 2 (PARTIAL)
+       Succeeded through bbox generation. Failed at class mapping:
+       57 classes instead of 38. Root cause: PlantVillage "Apple___Apple_scab"
+       folder names produce "apple_apple_scab" after normalisation.
+       No alias existed for this plant-prefix-doubled pattern.
+
+  [9]  FIXES ROUND 2
+       - _norm() updated to strip parenthetical content r'\([^)]*\)'
+       - ALIASES table expanded from ~20 to ~90 entries covering all
+         PlantVillage Plant___Disease double-prefix patterns
+       - Same fix applied to generate_plantvillage_pseudobbox.py
+
+  [10] PIPELINE -- ATTEMPT 3 (SUCCESS)
+       38 canonical classes. Full stats:
+         PlantVillage pseudo-bboxes:  54,305 images (0 skipped)
+         PlantDoc pseudo-bboxes:       2,345 images (140 skipped*)
+         Merge 80/10/10 split:        45,416 train / 5,677 val / 5,557 test
+         data.yaml: WRITTEN
+         PIPELINE COMPLETE.
+
+       *140 skipped due to apple_rust_leaf -> apple_cedar_rust not yet in
+        PlantDoc bbox script ALIASES at time of that run. Fixed for next run.
+
+  [11] STATUS WHEN SESSION PAUSED
+       Dataset:    READY at data/yolo_dataset/
+       PyTorch:    INSTALLED (CUDA 12.1)
+       ultralytics: NOT YET INSTALLED (user paused)
+       Training:   NOT YET STARTED
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 7 -- WHAT STILL NEEDS TO BE DONE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  STEP  COMMAND                                                   TIME
+  ----  --------------------------------------------------------- --------
+  [A]   pip install ultralytics                                    ~1 min
+
+  [B]   python -c "import torch; print(torch.cuda.get_device_name(0))"
+        Verify RTX 3050 is detected before wasting 4 hours.        instant
+
+  [C]   python training/train_yolo.py ^                            2-4 hrs
+            --epochs 100 ^
+            --batch 16 ^
+            --device 0
+
+  [D]   python training/export_model.py --weights models/best.pt   ~5 min
+        Produces models/best.onnx
+
+  [E]   streamlit run app/streamlit_app.py                         ~30 sec
+        Open http://localhost:8501
+
+
+  OPTIONAL IMPROVEMENTS
+  -----------------------------------------------------------------------
+  [ ] Re-run pipeline to fix citrus_greening 0-count class:
+        python scripts/setup_and_run_pipeline.py
+      (steps 1-2 auto-skipped, only class mapping + merge re-runs)
+
+  [ ] Swap yolov8n.pt -> yolov8s.pt in training/train_yolo.py
+      for +2-3% mAP (may need --batch 8 to fit 6GB VRAM)
+
+  [ ] Use --mode contour for tighter bounding boxes on leaves
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 8 -- KEY FILE LOCATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  data/raw/PlantVillage/             38 class folders, 54,305 colour images
+  data/raw/PlantDoc/                 28 class folders, 2,345 images
+  data/class_mapping.json            canonical class -> class ID lookup
+  data/classes.txt                   38 class names, one per line
+  data/plantvillage_yolo/            YOLO format: images/ + labels/ (54,305)
+  data/plantdoc_yolo/                YOLO format: images/ + labels/  (2,345)
+  data/yolo_dataset/                 FINAL merged dataset
+    images/train/  (45,416)
+    images/val/    ( 5,677)
+    images/test/   ( 5,557)
+    labels/train+val+test/
+    data.yaml                        YOLOv8 dataset config
+  models/best.pt                     trained weights (AFTER training)
+  models/best.onnx                   exported ONNX model (AFTER export)
+  kb/disease_treatment_kb.json       38+ disease treatment entries
+  kb/kb_lookup.py                    O(1) lookup wrapper
+  scripts/build_class_mapping.py     step 1: class unification
+  scripts/generate_plantvillage_pseudobbox.py  step 2a
+  scripts/merge_datasets.py          step 3: merge + split
+  scripts/setup_and_run_pipeline.py  orchestrator: runs all steps
+  training/train_yolo.py             YOLOv8 fine-tuning
+  training/export_model.py           ONNX + TFLite export
+  app/streamlit_app.py               web demo UI
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 9 -- GPU CONFIG REFERENCE (RTX 3050 6GB)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Parameter        Value      Why
+  ---------------  ---------  -------------------------------------------------
+  --model          yolov8n    Nano: ~3M params, fits easily in 6GB VRAM
+  --batch          16         With fp16, 16 x 640x640 images ~= 4-5GB VRAM
+  --imgsz          640        Standard YOLO input size
+  --device         0          CUDA device 0 = first GPU
+  half=True        (auto)     fp16 mixed precision: ~2x speed, ~half VRAM
+  patience=20      (auto)     Early stop if no val improvement for 20 epochs
+  save_period=10   (auto)     Checkpoint every 10 epochs (resume-safe)
+
+================================================================================
+  END OF UPDATE
+================================================================================

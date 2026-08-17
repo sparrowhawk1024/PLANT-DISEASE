@@ -1,0 +1,348 @@
+﻿================================================================================
+  PLANT DISEASE DETECTOR -- COMPLETE PROJECT ARCHITECTURE & DOCUMENTATION
+  Generated: 2026-08-16  |  Full End-to-End System Reference
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 1 -- PROJECT OVERVIEW & GOALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The Plant Disease Detector is an enterprise-grade, fully offline AI application
+designed to detect and diagnose plant leaf diseases from digital photographs.
+
+Key System Capabilities:
+  1. Real-time Object Detection: Identifies diseased leaf regions using YOLOv8.
+  2. Multi-Class Localization: Predicts bounding boxes, disease labels, and confidence.
+  3. Offline Knowledge Base (KB): Instantly maps detected diseases to organic and
+     chemical treatment plans, causes, symptoms, and prevention strategies without
+     making any external network/API requests.
+  4. Dual Dashboard Monitoring: Features a native HTML5/SVG web server dashboard
+     (http://localhost:8090) and Matplotlib visualizer for live GPU metric tracking.
+  5. Local GPU Acceleration: Fine-tuned for consumer NVIDIA GPUs (RTX 3050 6GB) using
+     Automatic Mixed Precision (fp16) and cuDNN memory optimization.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 2 -- DETAILED TECH STACK & COMPONENT BREAKDOWN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LAYER                 TECHNOLOGY               FUNCTION & ROLE IN PROJECT
+--------------------  -----------------------  -----------------------------------------
+[ Deep Learning ]
+Detection Architecture YOLOv8 Nano (yolov8n.pt) Single-pass anchor-free convolutional 
+                                               neural network by Ultralytics. Produces 
+                                               bounding box coordinates and class 
+                                               probabilities in one forward pass.
+                                               - Parameters: 3.01 Million
+                                               - FLOPs: 8.2 GFLOPs
+                                               - Input size: 640x640 RGB images
+
+Training Engine       Ultralytics Engine       High-level PyTorch wrapper handling data 
+                      (>= 8.2.0)               loaders, augmentations (mosaic, HSV, 
+                                               fliplr), mixed precision scaling, loss 
+                                               computation, and checkpoint management.
+
+DL Framework          PyTorch 2.x (cu121)      Core tensor framework compiled with CUDA 12.1 
+                                               support. Manages autograd graphs, GPU 
+                                               tensor operations, and AMP loss scaling.
+
+GPU Acceleration      NVIDIA CUDA 12.1 + cuDNN Accelerates neural network convolutions 
+                                               and matrix multiplications on NVIDIA RTX 
+                                               GPUs. Configured with cuDNN benchmark=False 
+                                               and expandable segments for 6GB VRAM safety.
+
+[ Data Engineering ]
+Computer Vision       OpenCV (opencv-python)   Used for image I/O, contour detection, 
+                                               HSV saturation channel thresholding, and 
+                                               pseudo-bounding box coordinate generation.
+
+Image Loading         Pillow (PIL >= 10.3.0)   Handles image loading, cropping, and 
+                                               bounding box annotation rendering for 
+                                               Streamlit web UI displays.
+
+Data Analytics        NumPy & Pandas           Provides vectorized array operations, data 
+                                               cleaning, rolling average computations, 
+                                               and CSV dataset parsing.
+
+Dataset Format        YOLO Normalised Format   Text files (.txt) corresponding to images.
+                      (class_id cx cy w h)     Coordinates are normalized relative to image 
+                                               dimensions (0.0 to 1.0).
+
+[ Web & Dashboards ]
+Web Application       Streamlit (>= 1.35.0)    Powers the main offline application UI. 
+                                               Features custom CSS dark glassmorphism, 
+                                               file uploaders, bounding box drawing, 
+                                               and KB treatment lookup tables.
+
+Live Web Dashboard    Native Python HTTP       Zero-dependency HTTP web server running at
+                      Server (http.server)     http://localhost:8090. Streams live JSON 
+                                               metrics (/api/metrics) to a dark HTML5/SVG 
+                                               frontend with real-time vector loss curves.
+
+Plotting Engine       Matplotlib (>= 3.8.0)    Renders multi-panel training loss plots 
+                                               (Box Loss, Class Loss, DFL Loss, mAP) 
+                                               saved directly to runs/training_live_plot.png.
+
+[ Infrastructure ]
+Containerization      Docker & Docker Compose  Multi-stage Dockerfile containing environment 
+                                               builds for training (NVIDIA Container Toolkit) 
+                                               and lightweight demo serving.
+
+Language & OS         Python 3.12, Windows 11  Base runtime environment.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 3 -- COMPLETE PROJECT FILE & FOLDER STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+plant disease/
+│
+├── app/
+│   └── streamlit_app.py        <-- Main offline Streamlit web demo (port 8501)
+│
+├── data/
+│   ├── raw/
+│   │   ├── PlantVillage/       <-- 54,305 raw PlantVillage color leaf images
+│   │   └── PlantDoc/           <-- 2,345 raw PlantDoc image-classification files
+│   ├── plantvillage_yolo/      <-- Converted PlantVillage images & YOLO labels
+│   ├── plantdoc_yolo/          <-- Converted PlantDoc images & YOLO labels
+│   ├── yolo_dataset/           <-- FINAL merged split dataset
+│   │   ├── images/             <-- train/ (45,416), val/ (5,677), test/ (5,557)
+│   │   ├── labels/             <-- train/, val/, test/ normalized label files
+│   │   └── data.yaml           <-- Ultralytics dataset configuration file
+│   ├── class_mapping.json      <-- Canonical class ID <-> class name dictionary
+│   └── classes.txt             <-- 38 clean canonical class names (one per line)
+│
+├── kb/
+│   ├── disease_treatment_kb.json <-- Offline treatment knowledge base (38+ entries)
+│   └── kb_lookup.py            <-- Fast O(1) Python lookup interface for KB
+│
+├── models/
+│   ├── best.pt                 <-- Fine-tuned PyTorch model weights (YOLOv8n)
+│   └── best.onnx               <-- Exported ONNX model for edge deployment
+│
+├── runs/
+│   ├── detect/
+│   │   └── plant_disease_v1/   <-- Active YOLO training run output directory
+│   │       ├── weights/        <-- best.pt, last.pt checkpoints
+│   │       ├── args.yaml       <-- Hyperparameters log
+│   │       └── results.csv     <-- Metric history across all epochs
+│   └── training_live_plot.png  <-- Rendered Matplotlib live progress chart
+│
+├── scripts/
+│   ├── setup_and_run_pipeline.py <-- Master data orchestrator (runs steps 1 to 5)
+│   ├── build_class_mapping.py    <-- Normalizes folder names & builds class aliases
+│   ├── generate_plantvillage_pseudobbox.py <-- Generates YOLO labels for PlantVillage
+│   ├── merge_datasets.py         <-- Merges datasets & executes 80/10/10 split
+│   ├── plot_live_training.py     <-- Generates Matplotlib live training chart
+│   └── serve_live_dashboard.py   <-- Live HTML5/SVG web server (http://localhost:8090)
+│
+├── training/
+│   ├── train_yolo.py           <-- YOLOv8 training launcher script
+│   └── export_model.py         <-- Model exporter (PyTorch -> ONNX / TFLite)
+│
+├── Dockerfile                  <-- Multi-stage container build file
+├── docker-compose.yml          <-- Container orchestration (trainer & demo services)
+├── UPDATE.txt                  <-- Executive status update log
+└── PROJECT_DOCUMENTATION.txt   <-- Complete project architecture reference (this file)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 4 -- DATA PIPELINE ARCHITECTURE (START TO FINISH)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 4.1: Dataset Acquisition
+------------------------------------------------------------------------------
+  - PlantVillage: Cloned from GitHub (spMohanty/PlantVillage-Dataset). We select
+    the 54,305 "color" image subset across 38 raw class folders.
+  - PlantDoc: Downloaded as a 938 MB ZIP archive (pratikkayal/PlantDoc-Dataset).
+    The ZIP layout provides 2,345 images across 28 class folders (skipping illegal 
+    NTFS filenames containing '?', '&', '=' characters).
+
+Step 4.2: Class Normalization & Alias Mapping (build_class_mapping.py)
+------------------------------------------------------------------------------
+  Folder names across PlantVillage and PlantDoc differ significantly. For example:
+    - PlantVillage: "Apple___Apple_scab", "Corn_(Maize)___Cercospora_leaf_spot..."
+    - PlantDoc: "apple_scab_leaf", "Tomato_leaf_late_blight"
+
+  Normalization algorithm (_norm):
+    1. Converts all strings to lowercase.
+    2. Removes parenthetical content using regex r'\([^)]*\)'.
+    3. Strips special characters (commas, semicolons).
+    4. Replaces spaces and hyphens with single underscores.
+    5. Applies canonical ALIASES dictionary mapping:
+         apple_apple_scab                -> apple_scab
+         corn_cercospora_leaf_spot...    -> corn_gray_leaf_spot
+         orange_haunglongbing...         -> citrus_greening
+         tomato_tomato_mosaic_virus      -> tomato_mosaic_virus
+  Outputs 38 clean canonical classes into data/class_mapping.json and data/classes.txt.
+
+Step 4.3: Pseudo-Bounding Box Generation (generate_plantvillage_pseudobbox.py)
+------------------------------------------------------------------------------
+  Image classification datasets lack bounding box coordinates. We generate 
+  pseudo-bboxes to format them into YOLO bounding box format:
+    - Full Mode: Generates a bounding box covering 90% of the image frame:
+        YOLO label format: "class_id 0.5 0.5 0.9 0.9"
+    - Contour Mode: Uses OpenCV HSV saturation thresholding and Otsu binarization
+      to compute the bounding box of the largest leaf contour.
+
+Step 4.4: Stratified Dataset Merge & Splitting (merge_datasets.py)
+------------------------------------------------------------------------------
+  Merges plantvillage_yolo/ and plantdoc_yolo/ datasets into data/yolo_dataset/.
+  Executes a STRATIFIED 80% Train / 10% Validation / 10% Test split:
+    - Train split : 45,416 images
+    - Val split   :  5,677 images
+    - Test split  :  5,557 images
+    - Total       : 56,650 images
+  Generates data/yolo_dataset/data.yaml containing root paths, class counts (38),
+  and class names.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 5 -- MODEL ARCHITECTURE & TRAINING METHODOLOGY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Training Configuration (training/train_yolo.py):
+  - Base Model       : yolov8n.pt (Pretrained COCO weights)
+  - Image Resolution : 640 x 640 pixels
+  - Batch Size       : 16
+  - Device           : CUDA Device 0 (NVIDIA GeForce RTX 3050 6GB)
+  - Precision        : Automatic Mixed Precision (fp16 half precision)
+  - Total Epochs     : 100
+  - Early Stopping   : Patience of 20 epochs without val mAP improvement
+  - Save Checkpoints : Every 10 epochs to runs/detect/plant_disease_v1/weights/
+
+Data Augmentation Pipeline (Applied On-The-Fly):
+  - Mosaic Augmentation (mosaic=1.0): Tiles 4 images into a single training grid.
+  - Horizontal Flip (fliplr=0.5): 50% chance random horizontal reflection.
+  - Color Jitter (hsv_h=0.015, hsv_s=0.7, hsv_v=0.4): Random hue, saturation, 
+    and brightness variations to simulate outdoors lighting conditions.
+
+Hardware Stability & Loss Scaling Fixes:
+  - CUDNN_STATUS_INTERNAL_ERROR_HOST_ALLOCATION_FAILED Fix:
+      Set torch.backends.cudnn.benchmark = False to prevent workspace allocation 
+      spikes on Windows GPU drivers.
+  - Memory Segment Allocator:
+      Set PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True" to avoid CUDA 
+      memory fragmentation.
+  - Worker Thread Capping:
+      Set DataLoader workers=4 to stabilize host RAM allocation.
+  - Checkpoint Resume:
+      Supports --resume flag to seamlessly continue training from last.pt.
+
+Training Loss Reduction Progress (Live Tracking):
+  - Bounding Box Loss (box_loss) : 0.6283  -->  0.2077  (-66.9% reduction)
+  - Class Loss (cls_loss)        : 3.8390  -->  0.7489  (-80.5% reduction)
+  - DFL Loss (dfl_loss)          : 1.2920  -->  0.9432  (-27.0% reduction)
+  - Total Loss                   : 5.7593  -->  1.8998  (-67.0% reduction)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 6 -- LIVE MONITORING SYSTEMS (HTML & MATPLOTLIB)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Live HTML5/SVG Web Dashboard (scripts/serve_live_dashboard.py)
+   - Serves an offline web application at http://localhost:8090
+   - Zero external library dependencies (uses pure native HTML5 SVG paths)
+   - Exposes a JSON API (/api/metrics) polling task logs every 2 seconds
+   - Renders live vector curves for Total, Box, Class, and DFL losses
+   - Displays GPU VRAM, batch speed (it/s), progress bar, and ETA
+
+2. Matplotlib Visualizer (scripts/plot_live_training.py)
+   - Parses active training stdout logs and results.csv
+   - Generates a dark-themed 4-panel figure (runs/training_live_plot.png)
+   - Shows raw batch loss, rolling average loss curves, and mAP metrics
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 7 -- STEP-BY-STEP OPERATIONAL GUIDE (HOW TO RUN)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 7.1: Run Full Data Pipeline (Re-building dataset from scratch)
+------------------------------------------------------------------------------
+  ="1"; python scripts/setup_and_run_pipeline.py
+
+Step 7.2: Start / Resume YOLOv8 Model Training on GPU
+------------------------------------------------------------------------------
+  ="1"; ="expandable_segments:True"; ^
+  python training/train_yolo.py --epochs 100 --batch 16 --device 0 --workers 4 --resume
+
+Step 7.3: Launch Live HTML Web Dashboard
+------------------------------------------------------------------------------
+  python scripts/serve_live_dashboard.py
+  Then open http://localhost:8090 in your browser.
+
+Step 7.4: Generate Standalone Matplotlib Plot
+------------------------------------------------------------------------------
+  python scripts/plot_live_training.py
+
+Step 7.5: Export Trained Model (PyTorch -> ONNX)
+------------------------------------------------------------------------------
+  python training/export_model.py --weights models/best.pt
+
+Step 7.6: Launch Streamlit Web UI Demo
+------------------------------------------------------------------------------
+  streamlit run app/streamlit_app.py
+  Then open http://localhost:8501 in your browser.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 8 -- KNOWLEDGE BASE & OFFLINE INFERENCE SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The application features a 100% offline knowledge base located at:
+  kb/disease_treatment_kb.json
+
+When the YOLOv8 model detects a diseased leaf region in Streamlit:
+  1. The class ID is converted to its canonical name (e.g., "tomato_early_blight").
+  2. kb/kb_lookup.py executes an O(1) dictionary query against disease_treatment_kb.json.
+  3. The UI renders structured diagnostic advice:
+       - Common Name & Scientific Disease Title
+       - Primary Cause (Fungal / Bacterial / Viral / Pest)
+       - Visual Identification Symptoms
+       - Organic & Biological Treatments
+       - Chemical Treatments (Fungicides / Copper Sprays)
+       - Long-term Prevention Practices
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 9 -- DOCKER & DEPLOYMENT ARCHITECTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+To run the entire system inside isolated Docker containers with NVIDIA GPU passthrough:
+
+1. Build & Run Training in Docker:
+   docker compose run trainer --epochs 100 --batch 16
+
+2. Run Streamlit UI Demo in Docker:
+   docker compose up demo
+   Access at http://localhost:8501
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 10 -- CANONICAL CLASS LIST (38 CLASSES)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ 1. apple_black_rot                     20. pepper_healthy
+ 2. apple_cedar_rust                    21. potato_early_blight
+ 3. apple_healthy                       22. potato_healthy
+ 4. apple_scab                          23. potato_late_blight
+ 5. blueberry_healthy                   24. raspberry_healthy
+ 6. cherry_healthy                      25. soybean_healthy
+ 7. cherry_powdery_mildew               26. squash_powdery_mildew
+ 8. citrus_greening                     27. strawberry_healthy
+ 9. corn_common_rust                    28. strawberry_leaf_scorch
+10. corn_gray_leaf_spot                 29. tomato_bacterial_spot
+11. corn_healthy                        30. tomato_early_blight
+12. corn_northern_leaf_blight           31. tomato_healthy
+13. grape_black_measles                 32. tomato_late_blight
+14. grape_black_rot                     33. tomato_leaf_mold
+15. grape_healthy                       34. tomato_mosaic_virus
+16. grape_leaf_blight                   35. tomato_septoria_leaf_spot
+17. peach_bacterial_spot                36. tomato_spider_mites
+18. peach_healthy                       37. tomato_target_spot
+19. pepper_bacterial_spot               38. tomato_yellow_leaf_curl_virus
+
+================================================================================
+  END OF COMPLETE PROJECT DOCUMENTATION
+================================================================================

@@ -1,0 +1,25 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Large Datasets
+data/raw/
+data/plantdoc_yolo/
+data/plantvillage_yolo/
+data/yolo_dataset/
+
+# Training runs & logs
+runs/detect/
+
+# OS / IDE generated files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

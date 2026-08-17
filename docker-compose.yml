@@ -1,0 +1,81 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# docker-compose.yml — Plant Disease Detector
+#
+# Prerequisites:
+#   - Docker Desktop with WSL2 backend (Windows)
+#   - NVIDIA Container Toolkit installed
+#   - nvidia-smi visible inside Docker (run: docker run --gpus all nvidia/cuda:11.8.0-base-ubuntu22.04 nvidia-smi)
+#
+# Usage:
+#   Start demo:    docker compose up demo
+#   Run training:  docker compose run --rm trainer --epochs 100 --batch 16
+#   Run a script:  docker compose run --rm pipeline python scripts/merge_datasets.py
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── Data pipeline runner (one-off script execution) ──────────────────────
+  pipeline:
+    build:
+      context: .
+      target: base
+    image: plant-disease-base:latest
+    volumes:
+      - ./data:/app/data          # raw + yolo_dataset
+      - ./models:/app/models      # trained weights
+      - ./kb:/app/kb              # knowledge base
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    working_dir: /app
+    entrypoint: ["python"]        # override with: docker compose run pipeline scripts/merge_datasets.py
+
+  # ── Trainer ──────────────────────────────────────────────────────────────
+  trainer:
+    build:
+      context: .
+      target: trainer
+    image: plant-disease-trainer:latest
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./runs:/app/runs          # YOLO training run logs
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    # Default command args (override on CLI):
+    # docker compose run trainer --epochs 50 --batch 8
+    command: ["--epochs", "100", "--batch", "16", "--imgsz", "640", "--device", "0"]
+
+  # ── Streamlit Demo ────────────────────────────────────────────────────────
+  demo:
+    build:
+      context: .
+      target: demo
+    image: plant-disease-demo:latest
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./models:/app/models      # mount trained best.pt / best.onnx
+      - ./kb:/app/kb              # knowledge base
+    environment:
+      - STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+      - STREAMLIT_SERVER_HEADLESS=true
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
